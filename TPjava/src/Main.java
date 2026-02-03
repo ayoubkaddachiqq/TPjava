@@ -11,7 +11,7 @@ public class Main {
         myZoo.city ="newyork";
         myZoo.nbrCages =25;
         */
-        Animal lion = new Animal("lion","lou",10,true);
+        Animal lion = new Animal("mmm","lou",10,true);
         Zoo myZoo = new Zoo("zoo","NewYork",25);
 
         Animal tigre = new Animal("tigre", "Simba", 5, true);

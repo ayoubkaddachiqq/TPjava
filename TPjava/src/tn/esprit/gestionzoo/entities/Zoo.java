@@ -1,19 +1,36 @@
+package tn.esprit.gestionzoo.entities;
+
 public class Zoo {
-    Animal[] animals = new Animal[25];
-    int animalCount;
-    String name;
-    String city;
-    final int CAGE_MAX = 25;
+    private Animal[] animals = new Animal[25];
+    private int animalCount;
+    private String name;
+    private String city;
+    private final int CAGE_MAX = 25;
 
     public Zoo(String n,String c){
-        this.name=n;
+        setName(n);
         this.city=c;
 
         this.animals = new Animal[CAGE_MAX];
         animalCount=0;
     }
 
-    void displayZoo(){
+    public String getName() { return name; }
+    public String getCity() { return city; }
+    public int getAnimalCount() { return animalCount; }
+    public Animal[] getAnimals() { return animals; }
+
+    public void setName(String name) {
+        if (name != null && !name.isEmpty()) { // Instruction 18 : Nom non vide
+            this.name = name;
+        } else {
+            System.out.println("Le nom du zoo ne peut pas être vide.");
+        }
+    }
+
+    public void setCity(String city) { this.city = city; }
+
+    public void displayZoo(){
         System.out.println("nom : " + this.name);
         System.out.println("city : " + this.city);
         System.out.println("nombre de cages : " + this.CAGE_MAX);
@@ -23,21 +40,20 @@ public class Zoo {
         return "Zoo{name=" + name + ", city=" + city +", cages=" + CAGE_MAX + "}";
     }
 
-    boolean addAnimal(Animal animal){
-
-        if(searchAnimal(animal) != -1){
-            System.out.println("animal already exists ");
+    public boolean addAnimal(Animal animal) {
+        if (isZooFull()) {
+            System.out.println("Le zoo est plein.");
             return false;
         }
 
-        if (animalCount < animals.length) {
-            animals[animalCount] = animal;
-            animalCount++;
-            return true;
+        if (searchAnimal(animal) != -1) {
+            System.out.println("Cet animal existe déjà.");
+            return false;
         }
 
-        return false;
-
+        animals[animalCount] = animal;
+        animalCount++;
+        return true;
     }
 
     public void afficherAnimaux(){
@@ -47,7 +63,7 @@ public class Zoo {
 
     public int searchAnimal(Animal animal){
         for(int i = 0 ; i < animalCount ; i++){
-            if (animal.name == animals[i].name)
+            if (animal.getName() == animals[i].getName())
                 return i;
         }
         return -1 ;
